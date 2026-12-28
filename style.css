@@ -1,0 +1,220 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fff;
+  --ink: #1f2150;
+  --body: #424865;
+  --blue: #1855bf;
+  --line: #dce3ef;
+  --soft: #eff6ff;
+  --action: #174cb4;
+  font-family: ui-rounded, "Avenir Next", system-ui, sans-serif;
+  color: var(--body);
+  background: var(--paper);
+  line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12142d;
+    --ink: #fafaff;
+    --body: #ced4ef;
+    --blue: #93ceff;
+    --line: #383f62;
+    --soft: #22294e;
+  }
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ol { margin: 0; }
+#en:not(:target), #en:target ~ #tr { display: none; }
+body > div {
+  width: min(1140px, 92%);
+  margin: auto;
+}
+a { color: var(--blue); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+
+header, nav, .brand, footer, .contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header { padding: 1.2rem 0; }
+header a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  padding: .45rem 0;
+}
+.brand {
+  gap: .65rem;
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: -.04em;
+  padding: 0;
+}
+.brand img { border-radius: 24%; }
+nav { gap: clamp(1rem, 3vw, 2.25rem); }
+nav a:hover, [aria-current] { color: var(--blue); text-decoration: underline; }
+.language {
+  color: var(--blue);
+  background: var(--soft);
+  padding: .5rem 1.1rem;
+  border-radius: 2rem;
+}
+
+.hero {
+  background: #a2edff url("kapak.png") center 48% / cover no-repeat;
+  color: #1f2150;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: min(47vw, 584px);
+  border-radius: 2rem;
+  padding: 2rem 57% 2rem 5%;
+}
+.hero img {
+  width: min(95%, 360px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 6px #12549b32);
+}
+.hero p {
+  margin-top: 1.3rem;
+  font-size: clamp(1rem, 1.7vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  padding: 3.2rem 2%;
+}
+h1, h2, h3, summary { color: var(--ink); line-height: 1.25; }
+h2 {
+  margin-bottom: 1.35rem;
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  letter-spacing: -.035em;
+}
+ol {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+}
+ol li {
+  position: relative;
+  padding-left: 3.35rem;
+  counter-increment: step;
+}
+ol li + li { margin-top: 1.4rem; }
+ol li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.45rem;
+  text-align: center;
+  border-radius: 50%;
+  background: #ffdb57;
+  color: #1f2150;
+  font-size: 1.2rem;
+  font-weight: 850;
+  line-height: 2.45rem;
+}
+ol li:nth-child(2)::before { background: #7be8b5; }
+ol li:nth-child(3)::before { background: #86d7ff; }
+h3 { font-size: 1.13rem; margin-bottom: .3rem; }
+details { border-bottom: 1px solid var(--line); }
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: 1.1rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "+";
+  font: 600 1.5rem/1 system-ui, sans-serif;
+  color: var(--blue);
+}
+details[open] summary::after { content: "−"; }
+summary:hover, details[open] summary { color: var(--blue); }
+details p { margin: 0 1.8rem 1.25rem 0; }
+.contact {
+  gap: 1.5rem;
+  background: var(--soft);
+  border-radius: 1.5rem;
+  padding: 2rem 4%;
+}
+.contact h2 { margin-bottom: .4rem; }
+.contact p { max-width: 58ch; }
+.contact a {
+  font-weight: 700;
+  background: var(--action);
+  color: white;
+  padding: .85rem 1.4rem;
+  border-radius: 3rem;
+  text-decoration: none;
+}
+.contact a:hover { text-decoration: underline; }
+footer {
+  gap: .5rem 2rem;
+  flex-wrap: wrap;
+  font-size: .95rem;
+  padding: 2rem 0;
+}
+.policy {
+  max-width: 44rem;
+  margin: 3rem auto;
+  font-size: 1.1rem;
+}
+.policy h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; }
+.policy h2 { font-size: 1.4rem; margin: 2rem 0 .5rem; }
+.policy p + p { margin-top: 1.25rem; }
+.date { margin-top: .5rem; font-size: .95rem; }
+.policy + footer { border-top: 1px solid var(--line); }
+
+@media (max-width: 48rem) {
+  header { padding: 1rem 0; }
+  .hero {
+    display: block;
+    padding: 0;
+    background: none;
+    color: var(--body);
+  }
+  .hero h1 {
+    display: flex;
+    align-items: center;
+    padding-left: 4%;
+    aspect-ratio: 16 / 9;
+    background: #a2edff url("kapak.png") center / cover;
+    border-radius: 1.25rem;
+  }
+  .hero img { width: 40%; }
+  .hero p { margin: 1.2rem 1% 0; font-size: 1.1rem; }
+  .guide { grid-template-columns: 1fr; gap: 2.25rem; padding: 2rem 1%; }
+  .contact { flex-direction: column; align-items: start; padding: 1.35rem; }
+  .policy { margin: 1.5rem 0; }
+}
+
+@media (max-width: 30rem) {
+  nav { gap: .8rem; font-size: .9rem; }
+  .language { padding: .5rem .7rem; }
+  .brand { font-size: 1.15rem; gap: .35rem; }
+  .brand img { width: 32px; height: 32px; }
+  .contact a { padding: .75rem 1rem; font-size: .95rem; }
+}
+@media (max-width: 22rem) {
+  header { flex-wrap: wrap; gap: .4rem; }
+  nav { width: 100%; }
+}
